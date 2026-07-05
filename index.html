@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>⏱️ Stopwatch</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Animated background particles -->
+  <div class="particles">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+
+  <div class="app">
+
+    <!-- TITLE -->
+    <h1 class="title">⏱️ STOPWATCH</h1>
+
+    <!-- CIRCULAR CLOCK -->
+    <div class="clock-container">
+      <!-- SVG Progress Ring -->
+      <svg class="progress-ring" viewBox="0 0 300 300">
+        <!-- Outer track -->
+        <circle class="ring-track" cx="150" cy="150" r="130"/>
+        <!-- Animated progress -->
+        <circle class="ring-progress" id="ringProgress" cx="150" cy="150" r="130"/>
+      </svg>
+
+      <!-- Time inside the ring -->
+      <div class="clock-face">
+        <div class="time-display">
+          <span id="hours">00</span>
+          <span class="colon">:</span>
+          <span id="minutes">00</span>
+          <span class="colon">:</span>
+          <span id="seconds">00</span>
+        </div>
+        <div class="ms-display">
+          <span id="milliseconds">00</span>
+          <span class="ms-label">ms</span>
+        </div>
+        <div class="status-pill" id="statusPill">● READY</div>
+      </div>
+    </div>
+
+    <!-- CONTROL BUTTONS -->
+    <div class="controls">
+      <button class="ctrl-btn reset-btn" id="resetBtn" disabled>
+        <div class="btn-inner">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
+          <span>Reset</span>
+        </div>
+      </button>
+
+      <button class="ctrl-btn main-btn" id="startBtn">
+        <div class="btn-inner">
+          <svg class="play-icon" id="playIcon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+          <svg class="pause-icon" id="pauseIcon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          <span id="mainBtnText">Start</span>
+        </div>
+      </button>
+
+      <button class="ctrl-btn lap-btn" id="lapBtn" disabled>
+        <div class="btn-inner">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Lap</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- LAP TABLE -->
+    <div class="lap-container" id="lapContainer">
+      <div class="lap-title-row">
+        <span class="lap-title">LAP TIMES</span>
+        <span class="lap-count-badge" id="lapCountBadge">0 Laps</span>
+      </div>
+
+      <!-- Column headers -->
+      <div class="lap-cols">
+        <span>Lap</span>
+        <span>Lap Time</span>
+        <span>Total Time</span>
+        <span></span>
+      </div>
+
+      <ul id="lapList"></ul>
+
+      <!-- Clear laps button -->
+      <button class="clear-btn" id="clearBtn">🗑 Clear All Laps</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
